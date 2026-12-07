@@ -1,0 +1,17 @@
+Create a self-contained Windows security testing suite in `C:\polkey-audit\suite\` to audit the browser extension and WebAuthn/autofill pipeline from https://github.com/AdamPodymniak1/polkey, including an emulator for the ESP32-S3 FIDO2/password-vault hardware token.
+
+Generate these files:
+1. `start_audit.ps1`:
+   - PowerShell script that launches a local Python HTTP server on `http://localhost:8000`, starts `chrome.exe` with `--user-data-dir="C:\polkey-audit\profile"` and `--remote-debugging-port=9222`, and runs `cdp_virtual_esp32.py`.
+
+2. `index.html` & `hook.js` (Modified Browser / Main-World Audit Harness):
+   - `hook.js` injects before any page script via CDP `Page.addScriptToEvaluateOnNewDocument` and wraps `navigator.credentials.create`, `navigator.credentials.get`, `HTMLInputElement.prototype.value` setter, and `input`/`keydown` events.
+   - Logs all intercepted WebAuthn request parameters (`rpId`, `challenge`, `allowCredentials`, `userVerification`), resolved assertion/attestation buffers (`clientDataJSON`, `authenticatorData`, `signature`), whether `navigator.credentials` is native or wrapped by the Polkey extension, and any DOM autofill writes (including `isTrusted` and hidden off-screen trap inputs).
+   - `index.html` includes a visible login form, hidden off-screen password/credit-card trap inputs, a navigation-abort test trigger, and buttons for WebAuthn registration, assertion, and Conditional UI (`autocomplete="username webauthn"`).
+
+3. `cdp_virtual_esp32.py` (Windows Python CDP Virtual Authenticator):
+   - Uses Python (`websockets` + `urllib.request`) to connect to `http://127.0.0.1:9222`, injects `hook.js`, enables the CDP `WebAuthn` domain, and adds a virtual CTAP2 USB authenticator with resident keys, User Verification (`UV`), and `largeBlob` enabled to emulate the Polkey ESP32-S3 FIDO2 token (https://github.com/AdamPodymniak1/polkey).
+   - Queries `WebAuthn.getCredentials` after each operation and prints a side-by-side comparison of what the virtual authenticator holds (private key, signCount, userHandle) versus what the browser/page hook was actually able to intercept.
+
+4. `esp32_com_mock.py` (Windows `com0com` Serial Tunnel Mock):
+   - Uses `pyserial` on a Windows `COM` port (e.g., `COM11` paired via `com0com` to `COM10`) to emulate Polkey's ESP32-S3 ECDH P-256 + AES-256-GCM handshake and respond to mock `CTAP` and `GET_PASS` commands so the browser extension's autofill and passkey provider can be tested without physical hardware.

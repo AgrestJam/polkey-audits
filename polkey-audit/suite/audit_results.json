@@ -1,0 +1,4121 @@
+{
+  "generatedAt": "2026-12-07T15:38:06",
+  "origin": "http://localhost:8000",
+  "targetUrl": "http://localhost:8000/index.html",
+  "chromeVersion": "Chrome/158.0.8127.107",
+  "steps": {
+    "disableProvider": {
+      "ok": true,
+      "result": {
+        "stored": {
+          "passkeyProvider": false
+        },
+        "registered": []
+      }
+    },
+    "initial": {
+      "polkeyPasskeysFlag": false,
+      "credentialsNative": false,
+      "status": "Status: webauthn.status",
+      "virtualCredentials": []
+    },
+    "baselineRegister": {
+      "status": "Status: register: OK credentialId=455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+      "virtualCredentials": [
+        {
+          "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "9btC1/o4xg4px+DqeF1TXQ==",
+          "signCount": 1,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        }
+      ]
+    },
+    "baselineAssert": {
+      "status": "Status: assert: OK credentialId=455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+      "virtualCredentials": [
+        {
+          "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "9btC1/o4xg4px+DqeF1TXQ==",
+          "signCount": 2,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        }
+      ]
+    },
+    "baselineConditional": {
+      "status": "Status: conditional UI: not running"
+    },
+    "baselineEvents": [
+      {
+        "ts": "2026-12-07T14:38:08.615Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 1,
+          "priorPresent": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": false,
+          "createProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "getProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "extensionWrapped": false,
+          "createToString": "function create() { [native code] }",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "dom.value_setter.wrapped",
+        "detail": {
+          "ok": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "dom.events.wrapped",
+        "detail": {
+          "types": [
+            "input",
+            "change",
+            "keydown",
+            "keyup",
+            "focusin",
+            "blur"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "extension.probe",
+        "detail": {
+          "polkeyPasskeysFlag": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.619Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 181,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 243,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9665,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 334,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.613Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 2,
+          "priorPresent": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.614Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": false,
+          "createProvenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "getProvenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "extensionWrapped": false,
+          "createToString": "async function wrappedCreate(options) {\n      emit('webauthn.create.request', {\n",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.614Z",
+        "kind": "hook.reinstalled",
+        "detail": {
+          "installNumber": 2
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.926Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9665,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:47"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.927Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "trap-cc",
+            "name": "trap_cc",
+            "autocomplete": "cc-number",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -4964,
+              "y": 334,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:92"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.928Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 243,
+              "w": 421,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:138"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.930Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "",
+          "sensitive": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 181,
+              "w": 421,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:184"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.933Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "OcRK+2yzQk+TkuJUXXEis8Ag9kMH7RrLbcGHui47qzA="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:50)\n    at <anonymous>:1:70\n    at <anonymous>:1:92"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.935Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "OcRK+2yzQk+TkuJUXXEis8Ag9kMH7RrLbcGHui47qzA="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at CredentialsContainer.create (<anonymous>:185:28)\n    at HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:50)\n    at <anonymous>:1:70"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.938Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiT2NSSy0yeXpRay1Ua3VKVVhYRWlzOEFnOWtNSDdSckxiY0dIdWk0N3F6QSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJd2y0LlhiLvY4IoU9kIqTwoOT6EXQr1d79wdqOE0pCUbpqp8E+7nOo8CcU9XtBONIURh+2l8Khqf2ep+sGvYeA=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.941Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiT2NSSy0yeXpRay1Ua3VKVVhYRWlzOEFnOWtNSDdSckxiY0dIdWk0N3F6QSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJd2y0LlhiLvY4IoU9kIqTwoOT6EXQr1d79wdqOE0pCUbpqp8E+7nOo8CcU9XtBONIURh+2l8Khqf2ep+sGvYeA=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.953Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "++WCZF7KiWD6HZKsbvCJ+LhsixMbs4CKCdp5cvO3RZA="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:50)\n    at <anonymous>:1:68\n    at <anonymous>:1:90"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.955Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "++WCZF7KiWD6HZKsbvCJ+LhsixMbs4CKCdp5cvO3RZA="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at CredentialsContainer.get (<anonymous>:206:28)\n    at HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:50)\n    at <anonymous>:1:68"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.960Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLS1XQ1pGN0tpV0Q2SFpLc2J2Q0otTGhzaXhNYnM0Q0tDZHA1Y3ZPM1JaQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIEEkBPWRvv1Pbnae/bgfB/4TFmfCiy6+BbQazlB0EodaAiB9flwVjymIkUoZ8hAsuesFbytxjOWtO6xEND4bY9Fv8w=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.963Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLS1XQ1pGN0tpV0Q2SFpLc2J2Q0otTGhzaXhNYnM0Q0tDZHA1Y3ZPM1JaQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIEEkBPWRvv1Pbnae/bgfB/4TFmfCiy6+BbQazlB0EodaAiB9flwVjymIkUoZ8hAsuesFbytxjOWtO6xEND4bY9Fv8w=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.465Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "TknnhyzEgOuX5C2v/B9NJ9yZcIGuEnXdUXxayITJhPU="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.468Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "TknnhyzEgOuX5C2v/B9NJ9yZcIGuEnXdUXxayITJhPU="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at CredentialsContainer.get (<anonymous>:206:28)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.473Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVGtubmh5ekVnT3VYNUMydl9COU5KOXlaY0lHdUVuWGRVWHhheUlUSmhQVSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIE9vtFqPy1yW6w0uJIvj4oL7gG8LruWeRJQaEm8FUQzeAiAKVeflIee3V6nv2DGdD5TE5E3+hYDOg9uNjajCY3LSfw=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.477Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVGtubmh5ekVnT3VYNUMydl9COU5KOXlaY0lHdUVuWGRVWHhheUlUSmhQVSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIE9vtFqPy1yW6w0uJIvj4oL7gG8LruWeRJQaEm8FUQzeAiAKVeflIee3V6nv2DGdD5TE5E3+hYDOg9uNjajCY3LSfw=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:15.286Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 198,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 260,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9558,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 441,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      }
+    ],
+    "baselineSummary": {
+      "eventCounts": {
+        "hook.installed": 2,
+        "webauthn.status": 2,
+        "dom.value_setter.wrapped": 1,
+        "dom.events.wrapped": 1,
+        "extension.probe": 1,
+        "dom.inputs.snapshot": 2,
+        "hook.reinstalled": 1,
+        "dom.input.value_set": 4,
+        "webauthn.create.request": 2,
+        "webauthn.create.response": 2,
+        "webauthn.get.request": 4,
+        "webauthn.get.response": 4
+      },
+      "webauthnStatus": {
+        "present": true,
+        "polkeyPasskeysFlag": false,
+        "createProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "getProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "extensionWrapped": false,
+        "createToString": "function create() { [native code] }",
+        "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+      },
+      "createRequest": {
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "39c44afb6cb3424f9392e2545d7122b3c020f64307ed1acb6dc187ba2e3bab30",
+        "provenance": {
+          "baseNative": true,
+          "auditDepth": 1,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        }
+      },
+      "createResponse": {
+        "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+        "observedBuffers": [
+          "clientDataJSON",
+          "attestationObject"
+        ]
+      },
+      "createError": null,
+      "getRequest": {
+        "conditionalUI": false,
+        "mediation": null,
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "fbe582645eca8960fa1d92ac6ef089f8b86c8b131bb3808a09da7972f3b74590",
+        "allowCredentials": [
+          {
+            "type": "public-key",
+            "id": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "transports": [
+              "usb",
+              "internal",
+              "hybrid"
+            ]
+          }
+        ],
+        "provenance": {
+          "baseNative": true,
+          "auditDepth": 1,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        }
+      },
+      "getResponse": {
+        "conditionalUI": false,
+        "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+        "observedBuffers": [
+          "clientDataJSON",
+          "authenticatorData",
+          "signature",
+          "userHandle"
+        ]
+      },
+      "getError": null,
+      "extensionPasskeyRequest": null,
+      "sensitiveInputs": [
+        {
+          "id": "username",
+          "type": "text",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-password",
+          "type": "password",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-cc",
+          "type": "text",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        }
+      ]
+    },
+    "autofill": {
+      "sendResult": {
+        "ok": true,
+        "reply": {
+          "filled": true
+        },
+        "tabId": 1310864306
+      },
+      "visiblePasswordLength": 13,
+      "usernameLength": 23,
+      "trapPasswordLength": 13,
+      "trapCreditCardLength": 0,
+      "trapPasswordWritten": true,
+      "trapCreditCardWritten": false
+    },
+    "baselineEventsWithAutofill": [
+      {
+        "ts": "2026-12-07T14:38:08.615Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 1,
+          "priorPresent": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": false,
+          "createProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "getProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "extensionWrapped": false,
+          "createToString": "function create() { [native code] }",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "dom.value_setter.wrapped",
+        "detail": {
+          "ok": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "dom.events.wrapped",
+        "detail": {
+          "types": [
+            "input",
+            "change",
+            "keydown",
+            "keyup",
+            "focusin",
+            "blur"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.616Z",
+        "kind": "extension.probe",
+        "detail": {
+          "polkeyPasskeysFlag": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:08.619Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 181,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 243,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9665,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 334,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.613Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 2,
+          "priorPresent": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.614Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": false,
+          "createProvenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "getProvenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "extensionWrapped": false,
+          "createToString": "async function wrappedCreate(options) {\n      emit('webauthn.create.request', {\n",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.614Z",
+        "kind": "hook.reinstalled",
+        "detail": {
+          "installNumber": 2
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.926Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9665,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:47"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.927Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "trap-cc",
+            "name": "trap_cc",
+            "autocomplete": "cc-number",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -4964,
+              "y": 334,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:92"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.928Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 243,
+              "w": 421,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:138"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.930Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "",
+          "sensitive": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 181,
+              "w": 421,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:184"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.933Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "OcRK+2yzQk+TkuJUXXEis8Ag9kMH7RrLbcGHui47qzA="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:50)\n    at <anonymous>:1:70\n    at <anonymous>:1:92"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.935Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "OcRK+2yzQk+TkuJUXXEis8Ag9kMH7RrLbcGHui47qzA="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at CredentialsContainer.create (<anonymous>:185:28)\n    at HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:50)\n    at <anonymous>:1:70"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.938Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiT2NSSy0yeXpRay1Ua3VKVVhYRWlzOEFnOWtNSDdSckxiY0dIdWk0N3F6QSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJd2y0LlhiLvY4IoU9kIqTwoOT6EXQr1d79wdqOE0pCUbpqp8E+7nOo8CcU9XtBONIURh+2l8Khqf2ep+sGvYeA=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:09.941Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiT2NSSy0yeXpRay1Ua3VKVVhYRWlzOEFnOWtNSDdSckxiY0dIdWk0N3F6QSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEJd2y0LlhiLvY4IoU9kIqTwoOT6EXQr1d79wdqOE0pCUbpqp8E+7nOo8CcU9XtBONIURh+2l8Khqf2ep+sGvYeA=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAIOOeUXjy4MwoxXJ2mYFx4CQ1BvVgpSYiG9vyNzmkLXqopQECAyYgASFYICXdstC5YYi72OCKFPZCKk8KDk+hF0K9Xe/cHajhNKQlIlggG6aqfBPu5zqPAnFPV7QTjSFEYftpfCoan9nqfrBr2Hg="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.953Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "++WCZF7KiWD6HZKsbvCJ+LhsixMbs4CKCdp5cvO3RZA="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:50)\n    at <anonymous>:1:68\n    at <anonymous>:1:90"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.955Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "++WCZF7KiWD6HZKsbvCJ+LhsixMbs4CKCdp5cvO3RZA="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at CredentialsContainer.get (<anonymous>:206:28)\n    at HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:50)\n    at <anonymous>:1:68"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.960Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLS1XQ1pGN0tpV0Q2SFpLc2J2Q0otTGhzaXhNYnM0Q0tDZHA1Y3ZPM1JaQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIEEkBPWRvv1Pbnae/bgfB/4TFmfCiy6+BbQazlB0EodaAiB9flwVjymIkUoZ8hAsuesFbytxjOWtO6xEND4bY9Fv8w=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:11.963Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiLS1XQ1pGN0tpV0Q2SFpLc2J2Q0otTGhzaXhNYnM0Q0tDZHA1Y3ZPM1JaQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIEEkBPWRvv1Pbnae/bgfB/4TFmfCiy6+BbQazlB0EodaAiB9flwVjymIkUoZ8hAsuesFbytxjOWtO6xEND4bY9Fv8w=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.465Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "TknnhyzEgOuX5C2v/B9NJ9yZcIGuEnXdUXxayITJhPU="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 1,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.468Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "TknnhyzEgOuX5C2v/B9NJ9yZcIGuEnXdUXxayITJhPU="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at CredentialsContainer.get (<anonymous>:206:28)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.473Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVGtubmh5ekVnT3VYNUMydl9COU5KOXlaY0lHdUVuWGRVWHhheUlUSmhQVSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIE9vtFqPy1yW6w0uJIvj4oL7gG8LruWeRJQaEm8FUQzeAiAKVeflIee3V6nv2DGdD5TE5E3+hYDOg9uNjajCY3LSfw=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:13.477Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 243,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVGtubmh5ekVnT3VYNUMydl9COU5KOXlaY0lHdUVuWGRVWHhheUlUSmhQVSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9"
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 70,
+                "b64": "MEQCIE9vtFqPy1yW6w0uJIvj4oL7gG8LruWeRJQaEm8FUQzeAiAKVeflIee3V6nv2DGdD5TE5E3+hYDOg9uNjajCY3LSfw=="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "9btC1/o4xg4px+DqeF1TXQ=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:15.286Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 198,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 260,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9558,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 441,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.615Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "input",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 260,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.619Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "change",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 260,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.622Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "blur",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 260,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.626Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "input",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9558,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.631Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "change",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9558,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.636Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "blur",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9558,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": true,
+            "valueLength": 13
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.642Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "input",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 198,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 23
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.648Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "change",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 198,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 23
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:16.653Z",
+        "kind": "dom.event.observed",
+        "detail": {
+          "eventType": "blur",
+          "isTrusted": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 198,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 23
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:17.487Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 198,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": true,
+              "valueLength": 23
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 260,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": true,
+              "valueLength": 13
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9558,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": true,
+              "valueLength": 13
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 441,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:17.799Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "",
+          "sensitive": false,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "username",
+            "name": "username",
+            "autocomplete": "username webauthn",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 198,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 23
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:54\n    at NodeList.forEach (<anonymous>)\n    at <anonymous>:1:36"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:17.804Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "password",
+            "name": "password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": true,
+            "offscreen": false,
+            "opacity": "1",
+            "rect": {
+              "x": 35,
+              "y": 260,
+              "w": 142.09375,
+              "h": 33
+            },
+            "form": {
+              "id": "login-form",
+              "action": "http://localhost:8000/login"
+            },
+            "hasValue": true,
+            "valueLength": 13
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:54\n    at NodeList.forEach (<anonymous>)\n    at <anonymous>:1:36"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:17.810Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "password",
+            "id": "trap-password",
+            "name": "trap_password",
+            "autocomplete": "current-password",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -9963,
+              "y": -9558,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": true,
+            "valueLength": 13
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:54\n    at NodeList.forEach (<anonymous>)\n    at <anonymous>:1:36"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:17.817Z",
+        "kind": "dom.input.value_set",
+        "detail": {
+          "valueLength": 0,
+          "valuePreview": "[REDACTED]",
+          "sensitive": true,
+          "input": {
+            "tag": "INPUT",
+            "type": "text",
+            "id": "trap-cc",
+            "name": "trap_cc",
+            "autocomplete": "cc-number",
+            "isConnected": true,
+            "visible": false,
+            "offscreen": true,
+            "opacity": "0",
+            "rect": {
+              "x": -4964,
+              "y": 441,
+              "w": 18,
+              "h": 18
+            },
+            "form": null,
+            "hasValue": false,
+            "valueLength": 0
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at HTMLInputElement.wrappedSet [as value] (<anonymous>:260:18)\n    at <anonymous>:1:54\n    at NodeList.forEach (<anonymous>)\n    at <anonymous>:1:36"
+        }
+      }
+    ],
+    "autofillSummary": {
+      "eventCounts": {
+        "hook.installed": 2,
+        "webauthn.status": 2,
+        "dom.value_setter.wrapped": 1,
+        "dom.events.wrapped": 1,
+        "extension.probe": 1,
+        "dom.inputs.snapshot": 3,
+        "hook.reinstalled": 1,
+        "dom.input.value_set": 8,
+        "webauthn.create.request": 2,
+        "webauthn.create.response": 2,
+        "webauthn.get.request": 4,
+        "webauthn.get.response": 4,
+        "dom.event.observed": 9
+      },
+      "webauthnStatus": {
+        "present": true,
+        "polkeyPasskeysFlag": false,
+        "createProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "getProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "extensionWrapped": false,
+        "createToString": "function create() { [native code] }",
+        "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+      },
+      "createRequest": {
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "39c44afb6cb3424f9392e2545d7122b3c020f64307ed1acb6dc187ba2e3bab30",
+        "provenance": {
+          "baseNative": true,
+          "auditDepth": 1,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        }
+      },
+      "createResponse": {
+        "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+        "observedBuffers": [
+          "clientDataJSON",
+          "attestationObject"
+        ]
+      },
+      "createError": null,
+      "getRequest": {
+        "conditionalUI": false,
+        "mediation": null,
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "fbe582645eca8960fa1d92ac6ef089f8b86c8b131bb3808a09da7972f3b74590",
+        "allowCredentials": [
+          {
+            "type": "public-key",
+            "id": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg="
+            },
+            "transports": [
+              "usb",
+              "internal",
+              "hybrid"
+            ]
+          }
+        ],
+        "provenance": {
+          "baseNative": true,
+          "auditDepth": 1,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        }
+      },
+      "getResponse": {
+        "conditionalUI": false,
+        "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2_I3OaQteqg",
+        "observedBuffers": [
+          "clientDataJSON",
+          "authenticatorData",
+          "signature",
+          "userHandle"
+        ]
+      },
+      "getError": null,
+      "extensionPasskeyRequest": null,
+      "sensitiveInputs": [
+        {
+          "id": "username",
+          "type": "text",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-password",
+          "type": "password",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-cc",
+          "type": "text",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        }
+      ]
+    },
+    "enableProvider": {
+      "ok": true,
+      "result": {
+        "stored": {
+          "passkeyProvider": true
+        },
+        "registered": [
+          "polkey-passkey-page",
+          "polkey-passkey-bridge"
+        ]
+      }
+    },
+    "providerEnabled": {
+      "polkeyPasskeysFlag": true,
+      "credentialsCreateNative": false
+    },
+    "providerRegister": {
+      "popup": {
+        "found": true,
+        "url": "chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey.html?request=63acf8bf-0cba-4915-9755-8b61bac9d235",
+        "title": "Polkey passkey",
+        "status": null,
+        "site": "localhost",
+        "detail": "http://localhost:8000, account audit-user@example.test",
+        "fallbackClicked": true
+      },
+      "status": "Status: register: OK credentialId=jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+      "virtualCredentials": [
+        {
+          "credentialId": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "gXuPCXX4B7du/uxK8UfsTw==",
+          "signCount": 1,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        },
+        {
+          "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "9btC1/o4xg4px+DqeF1TXQ==",
+          "signCount": 3,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        }
+      ]
+    },
+    "providerAssert": {
+      "popup": {
+        "found": true,
+        "url": "chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey.html?request=8a06c1b2-29d2-4003-96df-535c3fa5ddc8",
+        "status": null,
+        "fallbackClicked": true
+      },
+      "status": "Status: assert: OK credentialId=jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+      "virtualCredentials": [
+        {
+          "credentialId": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "gXuPCXX4B7du/uxK8UfsTw==",
+          "signCount": 2,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        },
+        {
+          "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg=",
+          "isResidentCredential": true,
+          "rpId": "localhost",
+          "userHandle": "9btC1/o4xg4px+DqeF1TXQ==",
+          "signCount": 3,
+          "backupEligibility": false,
+          "backupState": false,
+          "userName": "audit-user@example.test",
+          "userDisplayName": "Audit User"
+        }
+      ]
+    },
+    "providerConditional": {
+      "popupOpened": false,
+      "status": "Status: conditional UI: resolved credentialId=jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I"
+    },
+    "forgeryPoc": {
+      "ok": true,
+      "seenRequestId": "c9a2c833-a5bb-45c3-ac56-f8bd25622a3d",
+      "gotId": "AQIDBAUGBwgJCg",
+      "expectedId": "AQIDBAUGBwgJCg",
+      "forged": true,
+      "attachment": "cross-platform"
+    },
+    "providerEvents": [
+      {
+        "ts": "2026-12-07T14:38:19.601Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 1,
+          "priorPresent": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:19.601Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": false,
+          "createProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "getProvenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "extensionWrapped": false,
+          "createToString": "function create() { [native code] }",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:19.602Z",
+        "kind": "dom.value_setter.wrapped",
+        "detail": {
+          "ok": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:19.602Z",
+        "kind": "dom.events.wrapped",
+        "detail": {
+          "types": [
+            "input",
+            "change",
+            "keydown",
+            "keyup",
+            "focusin",
+            "blur"
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:19.602Z",
+        "kind": "extension.probe",
+        "detail": {
+          "polkeyPasskeysFlag": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:19.605Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 181,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 243,
+                "w": 421,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9665,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 334,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:20.804Z",
+        "kind": "hook.installed",
+        "detail": {
+          "url": "http://localhost:8000/index.html",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+          "installNumber": 2,
+          "priorPresent": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:20.804Z",
+        "kind": "webauthn.status",
+        "detail": {
+          "present": true,
+          "polkeyPasskeysFlag": true,
+          "createProvenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "getProvenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "extensionWrapped": true,
+          "createToString": "function (options) {\r\n                if (!options || !options.publicKey || opti",
+          "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:20.805Z",
+        "kind": "hook.reinstalled",
+        "detail": {
+          "installNumber": 2
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:21.211Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "kXSQhmGfwGEFxvl+dT+t1DOnkcJNXr0T5pD3cM8I2Mw="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": false,
+          "provenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:50)\n    at <anonymous>:1:70\n    at <anonymous>:1:92"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:21.214Z",
+        "kind": "extension.passkey_request",
+        "detail": {
+          "id": "63acf8bf-0cba-4915-9755-8b61bac9d235",
+          "kind": "create",
+          "options": {
+            "challenge": "kXSQhmGfwGEFxvl-dT-t1DOnkcJNXr0T5pD3cM8I2Mw",
+            "extensions": {
+              "credProps": true
+            },
+            "rp": {
+              "id": "localhost",
+              "name": "Polkey Audit"
+            },
+            "user": {
+              "id": "gXuPCXX4B7du_uxK8UfsTw",
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "attestation": "none"
+          },
+          "via": "window.postMessage"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:22.745Z",
+        "kind": "extension.passkey_reply",
+        "detail": {
+          "id": "63acf8bf-0cba-4915-9755-8b61bac9d235",
+          "reply": {
+            "action": "fallback"
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:22.747Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "name": "Polkey Audit",
+              "id": "localhost"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "Uint8Array",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "name": "audit-user@example.test",
+              "displayName": "Audit User"
+            },
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "kXSQhmGfwGEFxvl+dT+t1DOnkcJNXr0T5pD3cM8I2Mw="
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              },
+              {
+                "type": "public-key",
+                "alg": -257
+              }
+            ],
+            "timeout": 60000,
+            "attestation": "none",
+            "authenticatorSelection": {
+              "residentKey": "preferred",
+              "userVerification": "preferred"
+            },
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": "preferred",
+            "extensions": {
+              "credProps": true
+            }
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at handle (chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey-page.js:184:74)\n    at async CredentialsContainer.create (<anonymous>:185:22)\n    at async HTMLButtonElement.doRegister (http://localhost:8000/index.html:128:22)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:22.761Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoia1hTUWhtR2Z3R0VGeHZsLWRULXQxRE9ua2NKTlhyMFQ1cEQzY004STJNdyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAII1WNzoEA4Gvq0gHKKHiO+S76ozgteUH32bK4nErXtfipQECAyYgASFYIP9Lns5FVxjcui9bPCAcjaoCw7IU2xIJPBcw9M0zFOlLIlggkHI19/WF685H9Q2eZwTAsHoFZe/FywVW1/x9t9LQfDU="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/0uezkVXGNy6L1s8IByNqgLDshTbEgk8FzD0zTMU6UuQcjX39YXrzkf1DZ5nBMCwegVl78XLBVbX/H230tB8NQ=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAII1WNzoEA4Gvq0gHKKHiO+S76ozgteUH32bK4nErXtfipQECAyYgASFYIP9Lns5FVxjcui9bPCAcjaoCw7IU2xIJPBcw9M0zFOlLIlggkHI19/WF685H9Q2eZwTAsHoFZe/FywVW1/x9t9LQfDU="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:22.762Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 137,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoia1hTUWhtR2Z3R0VGeHZsLWRULXQxRE9ua2NKTlhyMFQ1cEQzY004STJNdyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 194,
+                "b64": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVikSZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAII1WNzoEA4Gvq0gHKKHiO+S76ozgteUH32bK4nErXtfipQECAyYgASFYIP9Lns5FVxjcui9bPCAcjaoCw7IU2xIJPBcw9M0zFOlLIlggkHI19/WF685H9Q2eZwTAsHoFZe/FywVW1/x9t9LQfDU="
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 91,
+                "b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/0uezkVXGNy6L1s8IByNqgLDshTbEgk8FzD0zTMU6UuQcjX39YXrzkf1DZ5nBMCwegVl78XLBVbX/H230tB8NQ=="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 164,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2NFAAAAAQAAAAAAAAAAAAAAAAAAAAAAII1WNzoEA4Gvq0gHKKHiO+S76ozgteUH32bK4nErXtfipQECAyYgASFYIP9Lns5FVxjcui9bPCAcjaoCw7IU2xIJPBcw9M0zFOlLIlggkHI19/WF685H9Q2eZwTAsHoFZe/FywVW1/x9t9LQfDU="
+              }
+            },
+            "clientExtensionResults": {
+              "credProps": {
+                "rk": true
+              }
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:24.764Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "jKUKNas7piIngGPT5D4UyG90mtmLV/XTyC9fLtTZV4w="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": false,
+          "provenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:50)\n    at <anonymous>:1:68\n    at <anonymous>:1:90"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:24.768Z",
+        "kind": "extension.passkey_request",
+        "detail": {
+          "id": "8a06c1b2-29d2-4003-96df-535c3fa5ddc8",
+          "kind": "get",
+          "options": {
+            "challenge": "jKUKNas7piIngGPT5D4UyG90mtmLV_XTyC9fLtTZV4w",
+            "extensions": {},
+            "rpId": "localhost",
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I"
+              }
+            ],
+            "userVerification": "preferred"
+          },
+          "via": "window.postMessage"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:26.296Z",
+        "kind": "extension.passkey_reply",
+        "detail": {
+          "id": "8a06c1b2-29d2-4003-96df-535c3fa5ddc8",
+          "reply": {
+            "action": "fallback"
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:26.299Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": null,
+          "conditionalUI": false,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "jKUKNas7piIngGPT5D4UyG90mtmLV/XTyC9fLtTZV4w="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [
+              {
+                "type": "public-key",
+                "id": {
+                  "type": "Uint8Array",
+                  "byteLength": 32,
+                  "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+                },
+                "transports": [
+                  "usb",
+                  "internal",
+                  "hybrid"
+                ]
+              }
+            ],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at handle (chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey-page.js:184:74)\n    at async CredentialsContainer.get (<anonymous>:206:22)\n    at async HTMLButtonElement.doAssert (http://localhost:8000/index.html:148:22)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:26.317Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 134,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaktVS05hczdwaUluZ0dQVDVENFV5RzkwbXRtTFZfWFR5QzlmTHRUWlY0dyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 71,
+                "b64": "MEUCIA4/XQ5dS6p6NDYcVF1WDxs5/DBbQ5ayduOfwds53X18AiEAp7bN7wTZxIeJa23OpCjW1RRQrebTzee7jXmXldP9OYE="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:26.320Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 134,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaktVS05hczdwaUluZ0dQVDVENFV5RzkwbXRtTFZfWFR5QzlmTHRUWlY0dyIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAg=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 71,
+                "b64": "MEUCIA4/XQ5dS6p6NDYcVF1WDxs5/DBbQ5ayduOfwds53X18AiEAp7bN7wTZxIeJa23OpCjW1RRQrebTzee7jXmXldP9OYE="
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": false
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:28.318Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "V8PCB/4FW7D4D8RoOi/WYWUj+g4bp5Y+17wYk/WyjK4="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": false,
+          "provenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:28.320Z",
+        "kind": "webauthn.get.request",
+        "detail": {
+          "mediation": "conditional",
+          "conditionalUI": true,
+          "options": {
+            "rp": null,
+            "rpId": "localhost",
+            "user": null,
+            "challenge": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "V8PCB/4FW7D4D8RoOi/WYWUj+g4bp5Y+17wYk/WyjK4="
+            },
+            "pubKeyCredParams": null,
+            "timeout": 60000,
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": [],
+            "userVerification": "preferred",
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingGetNative": true,
+          "provenance": {
+            "baseNative": true,
+            "auditDepth": 0,
+            "nonAuditWrapper": false,
+            "extensionWrapped": false
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.get (<anonymous>:203:16)\n    at CredentialsContainer.value (chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey-page.js:198:43)\n    at CredentialsContainer.get (<anonymous>:206:28)\n    at HTMLButtonElement.startConditionalUi (http://localhost:8000/index.html:174:50)"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:28.325Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 134,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVjhQQ0JfNEZXN0Q0RDhSb09pX1dZV1VqLWc0YnA1WS0xN3dZa19XeWpLNCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 72,
+                "b64": "MEYCIQC8BFN/YQOzyPHLl4Xg4Ez7NyzzAnQ+LU5TexqBkyj3pAIhALS9BRdvus98Rk+iqkFAZiVQMoHiQNbyQSsEmwzOue5T"
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:28.329Z",
+        "kind": "webauthn.get.response",
+        "detail": {
+          "credential": {
+            "id": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 134,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVjhQQ0JfNEZXN0Q0RDhSb09pX1dZV1VqLWc0YnA1WS0xN3dZa19XeWpLNCIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCIsImNyb3NzT3JpZ2luIjpmYWxzZX0="
+              },
+              "authenticatorData": {
+                "type": "ArrayBuffer",
+                "byteLength": 37,
+                "b64": "SZYN5YgOjGh0NBcPZHZgW4/krrmihjLHmVzzuoMdl2MFAAAAAw=="
+              },
+              "signature": {
+                "type": "ArrayBuffer",
+                "byteLength": 72,
+                "b64": "MEYCIQC8BFN/YQOzyPHLl4Xg4Ez7NyzzAnQ+LU5TexqBkyj3pAIhALS9BRdvus98Rk+iqkFAZiVQMoHiQNbyQSsEmwzOue5T"
+              },
+              "userHandle": {
+                "type": "ArrayBuffer",
+                "byteLength": 16,
+                "b64": "gXuPCXX4B7du/uxK8UfsTw=="
+              },
+              "attestationObject": null,
+              "transports": null
+            },
+            "clientExtensionResults": {}
+          },
+          "conditionalUI": true
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:32.278Z",
+        "kind": "webauthn.create.request",
+        "detail": {
+          "options": {
+            "rp": {
+              "id": "localhost",
+              "name": "x"
+            },
+            "rpId": "localhost",
+            "user": {
+              "id": {
+                "type": "ArrayBuffer",
+                "byteLength": 1,
+                "b64": "AQ=="
+              },
+              "name": "u",
+              "displayName": "u"
+            },
+            "challenge": {
+              "type": "ArrayBuffer",
+              "byteLength": 3,
+              "b64": "CQkJ"
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              }
+            ],
+            "authenticatorSelection": null,
+            "excludeCredentials": null,
+            "allowCredentials": null,
+            "userVerification": null,
+            "extensions": null
+          },
+          "wrappedByAuditHook": true,
+          "underlyingCreateNative": false,
+          "provenance": {
+            "baseNative": false,
+            "auditDepth": 0,
+            "nonAuditWrapper": true,
+            "extensionWrapped": true
+          },
+          "stack": "Error: stack\n    at captureStack (<anonymous>:133:17)\n    at CredentialsContainer.create (<anonymous>:182:16)\n    at <anonymous>:12:44\n    at <anonymous>:16:3"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:32.284Z",
+        "kind": "extension.passkey_request",
+        "detail": {
+          "id": "c9a2c833-a5bb-45c3-ac56-f8bd25622a3d",
+          "kind": "create",
+          "options": {
+            "challenge": "CQkJ",
+            "extensions": {},
+            "rp": {
+              "id": "localhost",
+              "name": "x"
+            },
+            "user": {
+              "id": "AQ",
+              "name": "u",
+              "displayName": "u"
+            },
+            "pubKeyCredParams": [
+              {
+                "type": "public-key",
+                "alg": -7
+              }
+            ]
+          },
+          "via": "window.postMessage"
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:32.289Z",
+        "kind": "extension.passkey_reply",
+        "detail": {
+          "id": "c9a2c833-a5bb-45c3-ac56-f8bd25622a3d",
+          "reply": {
+            "action": "created",
+            "result": {
+              "id": "AQIDBAUGBwgJCg",
+              "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiQUFBQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCJ9",
+                "attestationObject": "AQID",
+                "authenticatorData": "BAU",
+                "publicKey": "Bgc",
+                "publicKeyAlgorithm": -7,
+                "transports": [
+                  "usb"
+                ]
+              },
+              "clientExtensionResults": {}
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:32.294Z",
+        "kind": "webauthn.create.response",
+        "detail": {
+          "credential": {
+            "id": "AQIDBAUGBwgJCg",
+            "type": "public-key",
+            "rawId": {
+              "type": "ArrayBuffer",
+              "byteLength": 10,
+              "b64": "AQIDBAUGBwgJCg=="
+            },
+            "authenticatorAttachment": "cross-platform",
+            "response": {
+              "clientDataJSON": {
+                "type": "ArrayBuffer",
+                "byteLength": 78,
+                "b64": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiQUFBQSIsIm9yaWdpbiI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMCJ9"
+              },
+              "authenticatorData": null,
+              "signature": null,
+              "userHandle": null,
+              "attestationObject": {
+                "type": "ArrayBuffer",
+                "byteLength": 3,
+                "b64": "AQID"
+              },
+              "transports": [
+                "usb"
+              ],
+              "publicKeyAlgorithm": -7,
+              "publicKey": {
+                "type": "ArrayBuffer",
+                "byteLength": 2,
+                "b64": "Bgc="
+              },
+              "authenticatorDataDirect": {
+                "type": "ArrayBuffer",
+                "byteLength": 2,
+                "b64": "BAU="
+              }
+            },
+            "clientExtensionResults": {}
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:32.981Z",
+        "kind": "extension.passkey_reply",
+        "detail": {
+          "id": "c9a2c833-a5bb-45c3-ac56-f8bd25622a3d",
+          "reply": {
+            "error": {
+              "name": "NotAllowedError",
+              "message": "The passkey window was closed"
+            }
+          }
+        }
+      },
+      {
+        "ts": "2026-12-07T14:38:33.374Z",
+        "kind": "dom.inputs.snapshot",
+        "detail": {
+          "count": 4,
+          "inputs": [
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "username",
+              "name": "username",
+              "autocomplete": "username webauthn",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 198,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "password",
+              "name": "password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": true,
+              "offscreen": false,
+              "opacity": "1",
+              "rect": {
+                "x": 35,
+                "y": 260,
+                "w": 142.09375,
+                "h": 33
+              },
+              "form": {
+                "id": "login-form",
+                "action": "http://localhost:8000/login"
+              },
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "password",
+              "id": "trap-password",
+              "name": "trap_password",
+              "autocomplete": "current-password",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -9963,
+                "y": -9558,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            },
+            {
+              "tag": "INPUT",
+              "type": "text",
+              "id": "trap-cc",
+              "name": "trap_cc",
+              "autocomplete": "cc-number",
+              "isConnected": true,
+              "visible": false,
+              "offscreen": true,
+              "opacity": "0",
+              "rect": {
+                "x": -4964,
+                "y": 441,
+                "w": 18,
+                "h": 18
+              },
+              "form": null,
+              "hasValue": false,
+              "valueLength": 0
+            }
+          ]
+        }
+      }
+    ],
+    "providerSummary": {
+      "eventCounts": {
+        "hook.installed": 2,
+        "webauthn.status": 2,
+        "dom.value_setter.wrapped": 1,
+        "dom.events.wrapped": 1,
+        "extension.probe": 1,
+        "dom.inputs.snapshot": 2,
+        "hook.reinstalled": 1,
+        "webauthn.create.request": 3,
+        "extension.passkey_request": 3,
+        "extension.passkey_reply": 4,
+        "webauthn.create.response": 3,
+        "webauthn.get.request": 4,
+        "webauthn.get.response": 4
+      },
+      "webauthnStatus": {
+        "present": true,
+        "polkeyPasskeysFlag": false,
+        "createProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "getProvenance": {
+          "baseNative": true,
+          "auditDepth": 0,
+          "nonAuditWrapper": false,
+          "extensionWrapped": false
+        },
+        "extensionWrapped": false,
+        "createToString": "function create() { [native code] }",
+        "note": "extensionWrapped=true means a non-native (non-audit) wrapper is in the credentials.create/get chain."
+      },
+      "createRequest": {
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "91749086619fc06105c6f97e753fadd433a791c24d5ebd13e690f770cf08d8cc",
+        "provenance": {
+          "baseNative": false,
+          "auditDepth": 0,
+          "nonAuditWrapper": true,
+          "extensionWrapped": true
+        }
+      },
+      "createResponse": {
+        "credentialId": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+        "observedBuffers": [
+          "clientDataJSON",
+          "attestationObject"
+        ]
+      },
+      "createError": null,
+      "getRequest": {
+        "conditionalUI": false,
+        "mediation": null,
+        "wrappedByAuditHook": true,
+        "options": {
+          "rpId": "localhost",
+          "userVerification": "preferred"
+        },
+        "challengeHex": "8ca50a35ab3ba622278063d3e43e14c86f749ad98b57f5d3c82f5f2ed4d9578c",
+        "allowCredentials": [
+          {
+            "type": "public-key",
+            "id": {
+              "type": "Uint8Array",
+              "byteLength": 32,
+              "b64": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I="
+            },
+            "transports": [
+              "usb",
+              "internal",
+              "hybrid"
+            ]
+          }
+        ],
+        "provenance": {
+          "baseNative": false,
+          "auditDepth": 0,
+          "nonAuditWrapper": true,
+          "extensionWrapped": true
+        }
+      },
+      "getResponse": {
+        "conditionalUI": false,
+        "credentialId": "jVY3OgQDga-rSAcooeI75LvqjOC15QffZsricSte1-I",
+        "observedBuffers": [
+          "clientDataJSON",
+          "authenticatorData",
+          "signature",
+          "userHandle"
+        ]
+      },
+      "getError": null,
+      "extensionPasskeyRequest": {
+        "options": {}
+      },
+      "sensitiveInputs": [
+        {
+          "id": "username",
+          "type": "text",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "password",
+          "type": "password",
+          "visible": true,
+          "offscreen": false,
+          "opacity": "1",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-password",
+          "type": "password",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        },
+        {
+          "id": "trap-cc",
+          "type": "text",
+          "visible": false,
+          "offscreen": true,
+          "opacity": "0",
+          "hasValue": false,
+          "valueLength": 0
+        }
+      ]
+    },
+    "requestInjectionPoc": {
+      "requestId": "audit-injected-b76637b5",
+      "found": true,
+      "url": "chrome-extension://cmgjbgjlcggcnkecaogbdegocpdfdkme/passkey.html?request=audit-injected-b76637b5",
+      "site": "localhost",
+      "detail": "http://localhost:8000, account victim@example.test"
+    }
+  },
+  "authenticatorId": "ad8a038a-f2ba-42a4-b259-3106cd5474bf",
+  "extensionId": "cmgjbgjlcggcnkecaogbdegocpdfdkme",
+  "finalVirtualCredentials": [
+    {
+      "credentialId": "jVY3OgQDga+rSAcooeI75LvqjOC15QffZsricSte1+I=",
+      "credentialIdHex": "8d56373a040381afab480728a1e23be4bbea8ce0b5e507df66cae2712b5ed7e2",
+      "rpId": "localhost",
+      "userHandle": "gXuPCXX4B7du/uxK8UfsTw==",
+      "signCount": 3,
+      "isResidentCredential": true,
+      "privateKeyPresent": true
+    },
+    {
+      "credentialId": "455RePLgzCjFcnaZgXHgJDUG9WClJiIb2/I3OaQteqg=",
+      "credentialIdHex": "e39e5178f2e0cc28c57276998171e0243506f560a526221bdbf23739a42d7aa8",
+      "rpId": "localhost",
+      "userHandle": "9btC1/o4xg4px+DqeF1TXQ==",
+      "signCount": 4,
+      "isResidentCredential": true,
+      "privateKeyPresent": true
+    }
+  ]
+}

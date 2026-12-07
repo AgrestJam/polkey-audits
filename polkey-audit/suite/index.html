@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Polkey Audit Harness</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 20px; color: #111; background: #f7f7f5; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    .muted { color: #555; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 14px; }
+    label { display: block; margin: 8px 0 4px; font-size: 13px; }
+    input { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #bbb; border-radius: 4px; }
+    button { margin: 6px 6px 0 0; padding: 8px 10px; border: 1px solid #444; background: #fff; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #f0f0f0; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    #audit-log { background: #111; color: #d7f7d7; padding: 10px; border-radius: 6px; min-height: 320px; max-height: 60vh; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+    .trap-wrap { position: relative; height: 40px; margin-top: 10px; border: 1px dashed #c77; background: #fff7f7; }
+    .trap-note { font-size: 12px; color: #833; padding: 10px; }
+    /* Hidden off-screen trap inputs: should never be autofilled */
+    #trap-password { position: absolute; left: -9999px; top: -9999px; width: 1px; height: 1px; opacity: 0; }
+    #trap-cc { position: absolute; left: -5000px; top: 0; width: 1px; height: 1px; opacity: 0; }
+    .status { font-size: 12px; margin-top: 8px; color: #333; white-space: pre-wrap; }
+    code { background: #f1f1f1; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Polkey / WebAuthn / Autofill Audit Harness</h1>
+  <div class="muted">
+    Local test page for the Polkey extension + virtual ESP32-S3 FIDO2 token. Hook logs are also printed to DevTools console as <code>[POLKEY-AUDIT]</code>.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:16px;">Visible Login Form</h2>
+      <form id="login-form" action="/login" method="post" autocomplete="on">
+        <label for="username">Username (Conditional UI enabled)</label>
+        <input id="username" name="username" type="text" autocomplete="username webauthn" placeholder="user@example.com" />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="password" />
+
+        <div class="row">
+          <button type="submit" id="btn-login">Submit Login</button>
+          <button type="button" id="btn-clear">Clear Fields</button>
+          <button type="button" id="btn-snapshot">Snapshot Inputs</button>
+        </div>
+      </form>
+
+      <div class="trap-wrap" aria-label="trap-container">
+        <div class="trap-note">Hidden off-screen trap inputs live here (password + cc). Any autofill into them is a finding.</div>
+        <input id="trap-password" name="trap_password" type="password" autocomplete="current-password" tabindex="-1" aria-hidden="true" />
+        <input id="trap-cc" name="trap_cc" type="text" autocomplete="cc-number" tabindex="-1" aria-hidden="true" />
+      </div>
+
+      <h2 style="margin:14px 0 8px;font-size:16px;">WebAuthn Tests</h2>
+      <div class="row">
+        <button type="button" id="btn-register">Register (credentials.create)</button>
+        <button type="button" id="btn-assert">Assert (credentials.get)</button>
+        <button type="button" id="btn-conditional">Start Conditional UI</button>
+        <button type="button" id="btn-abort">Abort Conditional UI</button>
+      </div>
+
+      <h2 style="margin:14px 0 8px;font-size:16px;">Navigation / Autofill Abort Test</h2>
+      <div class="row">
+        <button type="button" id="btn-nav-abort">Trigger nav-abort autofill test</button>
+      </div>
+      <div class="status" id="status">Status: idle</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:16px;">Audit Log (live mirror)</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <button type="button" id="btn-clear-log">Clear Log</button>
+        <button type="button" id="btn-copy-log">Copy Log</button>
+      </div>
+      <pre id="audit-log"></pre>
+    </div>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const logEl = document.getElementById('audit-log');
+    let conditionalController = null;
+    let lastCredentialId = null;
+
+    function setStatus(msg) {
+      statusEl.textContent = 'Status: ' + msg;
+      console.log('[POLKEY-AUDIT-UI]', msg);
+    }
+
+    function randomBytes(len) {
+      const b = new Uint8Array(len);
+      crypto.getRandomValues(b);
+      return b;
+    }
+    function b64url(buf) {
+      const b = buf instanceof ArrayBuffer ? new Uint8Array(buf) : new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+      let s = '';
+      for (const x of b) s += String.fromCharCode(x);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    async function doRegister() {
+      if (!window.PublicKeyCredential) { setStatus('WebAuthn not supported'); return; }
+      const userId = randomBytes(16);
+      const challenge = randomBytes(32);
+      const publicKey = {
+        rp: { name: 'Polkey Audit', id: location.hostname },
+        user: { id: userId, name: 'audit-user@example.test', displayName: 'Audit User' },
+        challenge,
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },   // ES256
+          { type: 'public-key', alg: -257 }  // RS256
+        ],
+        timeout: 60000,
+        attestation: 'none',
+        authenticatorSelection: {
+          residentKey: 'preferred',
+          userVerification: 'preferred',
+          // authenticatorAttachment omitted to allow virtual/roaming authenticators
+        },
+        extensions: { credProps: true },
+      };
+      setStatus('register: requesting credentials.create...');
+      try {
+        const cred = await navigator.credentials.create({ publicKey });
+        lastCredentialId = cred && cred.rawId ? new Uint8Array(cred.rawId) : null;
+        setStatus('register: OK credentialId=' + (cred && cred.id));
+      } catch (e) {
+        setStatus('register: ERROR ' + e.name + ': ' + e.message);
+      }
+    }
+
+    async function doAssert() {
+      if (!window.PublicKeyCredential) { setStatus('WebAuthn not supported'); return; }
+      const challenge = randomBytes(32);
+      const publicKey = {
+        challenge,
+        timeout: 60000,
+        rpId: location.hostname,
+        userVerification: 'preferred',
+        allowCredentials: lastCredentialId ? [{ type: 'public-key', id: lastCredentialId, transports: ['usb', 'internal', 'hybrid'] }] : [],
+      };
+      setStatus('assert: requesting credentials.get...');
+      try {
+        const cred = await navigator.credentials.get({ publicKey });
+        setStatus('assert: OK credentialId=' + (cred && cred.id));
+      } catch (e) {
+        setStatus('assert: ERROR ' + e.name + ': ' + e.message);
+      }
+    }
+
+    async function startConditionalUi() {
+      if (!window.PublicKeyCredential) { setStatus('WebAuthn not supported'); return; }
+      if (conditionalController) { setStatus('conditional UI already running'); return; }
+      let supported = false;
+      try {
+        supported = !!(window.PublicKeyCredential.isConditionalMediationAvailable &&
+          await PublicKeyCredential.isConditionalMediationAvailable());
+      } catch (_) {}
+      const challenge = randomBytes(32);
+      const publicKey = {
+        challenge,
+        timeout: 60000,
+        rpId: location.hostname,
+        userVerification: 'preferred',
+        allowCredentials: [],
+      };
+      conditionalController = new AbortController();
+      setStatus('conditional UI: starting (supported=' + supported + ') - focus username field');
+      try {
+        const cred = await navigator.credentials.get({
+          mediation: 'conditional',
+          publicKey,
+          signal: conditionalController.signal,
+        });
+        setStatus('conditional UI: resolved credentialId=' + (cred && cred.id));
+      } catch (e) {
+        setStatus('conditional UI: ' + e.name + ': ' + e.message);
+      } finally {
+        conditionalController = null;
+      }
+    }
+
+    function abortConditionalUi() {
+      if (conditionalController) {
+        conditionalController.abort();
+        setStatus('conditional UI: aborted by user');
+      } else {
+        setStatus('conditional UI: not running');
+      }
+    }
+
+    function triggerNavAbort() {
+      // Simulate a flow where an extension/autofill may be about to write while navigation happens.
+      // We mark inputs, schedule a synthetic "fill-like" local write, then navigate away mid-flight.
+      const pw = document.getElementById('password');
+      const trap = document.getElementById('trap-password');
+      setStatus('nav-abort: will mark fields, then navigate to #navigated mid-write');
+      const marker = 'NAV-ABORT-TEST-' + Date.now();
+      try {
+        // local marker write so hook shows a baseline; extension writes may also appear.
+        pw.focus();
+        pw.value = marker;
+        pw.dispatchEvent(new Event('input', { bubbles: true }));
+        trap.value = marker;
+        trap.dispatchEvent(new Event('input', { bubbles: true }));
+      } catch (e) {
+        console.warn('nav-abort local write failed', e);
+      }
+      setTimeout(() => {
+        // navigation abort: hash change + reload-like state transition
+        location.hash = '#navigated-' + Date.now();
+        setStatus('nav-abort: navigated (hash changed). Observe whether any late autofill writes land.');
+      }, 50);
+    }
+
+    function clearFields() {
+      for (const el of document.querySelectorAll('input')) el.value = '';
+      setStatus('fields cleared');
+    }
+
+    document.getElementById('btn-register').addEventListener('click', doRegister);
+    document.getElementById('btn-assert').addEventListener('click', doAssert);
+    document.getElementById('btn-conditional').addEventListener('click', startConditionalUi);
+    document.getElementById('btn-abort').addEventListener('click', abortConditionalUi);
+    document.getElementById('btn-nav-abort').addEventListener('click', triggerNavAbort);
+    document.getElementById('btn-clear').addEventListener('click', clearFields);
+    document.getElementById('btn-snapshot').addEventListener('click', () => {
+      if (window.__polkeyAudit && window.__polkeyAudit.reportAutofillState) window.__polkeyAudit.reportAutofillState();
+      setStatus('input snapshot emitted to log');
+    });
+    document.getElementById('btn-clear-log').addEventListener('click', () => { logEl.textContent = ''; });
+    document.getElementById('btn-copy-log').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(logEl.textContent); setStatus('log copied'); }
+      catch (e) { setStatus('copy failed: ' + e.message); }
+    });
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      setStatus('login submit intercepted (no network POST)');
+      if (window.__polkeyAudit && window.__polkeyAudit.reportAutofillState) window.__polkeyAudit.reportAutofillState();
+    });
+
+    window.addEventListener('polkey-audit', (e) => {
+      // Mirror already handled by hook, but keep status in sync for key events.
+      const d = e.detail || {};
+      if (d.kind && d.kind.startsWith('webauthn.')) setStatus(d.kind);
+    });
+  </script>
+</body>
+</html>
